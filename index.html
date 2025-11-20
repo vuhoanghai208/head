@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>BY-vHH</title>
+</head>
+<style>
+/* ---------------------------------------------------------------------- */
+/* CSS CHUNG & CỎ TỰ NHIÊN (GRASS) */
+/* ---------------------------------------------------------------------- */
+*,
+*::after,
+*::before {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --dark-color: #000;
+}
+
+body {
+  display: flex;
+  align-items: flex-end; /* Giữ cỏ ở cuối màn hình */
+  justify-content: center;
+  min-height: 100vh;
+  background-color: var(--dark-color);
+  overflow: hidden;
+  perspective: 1000px;
+  position: relative; 
+}
+
+.night {
+  position: fixed;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 100%;
+  filter: blur(0.1vmin);
+  background-image: radial-gradient(ellipse at top, transparent 0%, var(--dark-color)), radial-gradient(ellipse at bottom, var(--dark-color), rgba(145, 233, 255, 0.2)), repeating-linear-gradient(220deg, black 0px, black 19px, transparent 19px, transparent 22px), repeating-linear-gradient(189deg, black 0px, black 19px, transparent 19px, transparent 22px), repeating-linear-gradient(148deg, black 0px, black 19px, transparent 19px, transparent 22px), linear-gradient(90deg, #00fffa, #f0f0f0);
+}
+
+.flowers {
+  position: relative;
+  transform: scale(0.9);
+}
+
+/* ---------------------------------------------------------------------- */
+/* CSS BUTTON LINK */
+/* ---------------------------------------------------------------------- */
+.btn-next {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 999; 
+  padding: 15px 30px;
+  text-decoration: none;
+  color: #fff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: bold;
+  font-size: 1.5rem; /* Tăng size nút bấm một chút cho cân đối */
+  background: rgba(255, 255, 255, 0.1); 
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50px;
+  backdrop-filter: blur(10px); 
+  box-shadow: 0 0 15px rgba(0, 255, 250, 0.3);
+  transition: all 0.3s ease;
+  animation: btnPulse 2s infinite;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-next:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+  box-shadow: 0 0 30px rgba(0, 255, 250, 0.8);
+  cursor: pointer;
+}
+
+@keyframes btnPulse {
+  0% { box-shadow: 0 0 15px rgba(0, 255, 250, 0.3); }
+  50% { box-shadow: 0 0 25px rgba(0, 255, 250, 0.6); }
+  100% { box-shadow: 0 0 15px rgba(0, 255, 250, 0.3); }
+}
+
+/* ---------------------------------------------------------------------- */
+/* CSS CHỮ CHẠY (TEXT) - ĐÃ ĐIỀU CHỈNH TO HƠN */
+/* ---------------------------------------------------------------------- */
+.wrapper {
+  position: absolute;
+  bottom: 50vmin; 
+  left: 50%;
+  transform: translateX(-50%); 
+  z-index: 200; 
+  text-align: center;
+  
+  /* --- CHỈNH SỬA KÍCH THƯỚC HỘP --- */
+  background: rgba(255, 182, 255, 0.15); 
+  border-radius: 40px; /* Bo tròn nhiều hơn */
+  padding: 60px 80px; /* Tăng khoảng cách đệm bên trong */
+  backdrop-filter: blur(12px); /* Mờ mạnh hơn */
+  box-shadow: 0 0 35px rgba(255, 200, 255, 0.4);
+  animation: glowBox 3s ease-in-out infinite alternate;
+  width: auto;
+  min-width: 80%; /* Hộp rộng hơn (80% màn hình) */
+}
+
+@keyframes glowBox {
+  0% { box-shadow: 0 0 30px rgba(255, 150, 255, 0.4); } 
+  100% { box-shadow: 0 0 100px rgba(255, 255, 255, 0.9); } 
+}
+
+#animatedText {
+  /* --- CHỈNH SỬA CỠ CHỮ --- */
+  font-size: 7vmin; /* Tăng kích thước chữ lên rất to */
+  font-weight: 800; /* Chữ đậm hơn */
+  line-height: 1.3; /* Khoảng cách giữa các dòng thoáng hơn */
+  
+  text-align: center;
+  letter-spacing: 3px; /* Khoảng cách giữa các chữ cái rộng hơn */
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  user-select: none;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Div ngắt dòng cho Flexbox */
+.line-break {
+  flex-basis: 100%;
+  height: 30px; /* Tăng khoảng cách tách biệt giữa dòng trên và dưới */
+}
+
+#animatedText span {
+  display: inline-block;
+  margin: 3px; /* Tăng khoảng cách giữa các chữ cái */
+  opacity: 0; 
+  transform: translateY(100px); 
+  animation: wave 1.5s forwards, glowColor 3s infinite linear;
+  transition: transform 0.3s ease, text-shadow 0.3s ease;
+  cursor: default;
+}
+
+@keyframes glowColor {
+  0%   { color: #ff4d4d; text-shadow: 0 0 15px #ff4d4d; } 
+  20%  { color: #ffa500; text-shadow: 0 0 20px #ffa500; } 
+  40%  { color: #ffff00; text-shadow: 0 0 20px #ffff00; }  
+  60%  { color: #32ff32; text-shadow: 0 0 20px #32ff32; }  
+  80%  { color: #00ffff; text-shadow: 0 0 20px #00ffff; }  
+  100% { color: #d24dff; text-shadow: 0 0 20px #d24dff; }  
+}
+
+@keyframes wave {
+  0% { opacity: 0; transform: translateY(120px); } /* Rơi từ cao hơn */
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+#animatedText span:hover {
+  transform: scale(1.4); /* Giảm độ phóng to khi hover vì chữ đã to sẵn */
+  text-shadow: 0 0 30px #fff, 0 0 50px currentColor;
+  z-index: 2;
+}
+
+/* ---------------------------------------------------------------------- */
+/* CSS CỎ (GIỮ NGUYÊN KHÔNG ĐỔI) */
+/* ---------------------------------------------------------------------- */
+.flower__grass {
+  --c: #159faa;
+  --line-w: 1.5vmin;
+  position: absolute;
+  bottom: 12vmin;
+  left: -7vmin;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  z-index: 20;
+  transform-origin: bottom center;
+  transform: rotate(-48deg) rotateY(40deg);
+}
+.flower__grass--1 { animation: moving-grass 2s linear infinite; }
+.flower__grass--2 {
+  left: 2vmin; bottom: 10vmin; transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
+  opacity: 0.8; z-index: 0; animation: moving-grass--2 1.5s linear infinite;
+}
+.flower__grass--3 {
+  left: -20vmin; bottom: 8vmin; transform: scale(0.7) rotate(-60deg) rotateY(50deg);
+  opacity: 0.9; z-index: 15; animation: moving-grass 2.5s linear infinite reverse;
+}
+.flower__grass--4 {
+  left: 15vmin; bottom: 12vmin; transform: scale(0.6) rotate(60deg) rotateY(-50deg);
+  opacity: 0.7; z-index: 5; animation: moving-grass--2 2s linear infinite;
+}
+.flower__grass--5 {
+  left: -15vmin; bottom: 1vmin; transform: scale(0.5) rotate(-70deg) rotateY(30deg) rotateX(20deg);
+  opacity: 0.6; z-index: 10; animation: moving-grass 3s linear infinite;
+}
+.flower__grass--6 {
+  left: -35vmin; bottom: 5vmin; transform: scale(0.8) rotate(-55deg) rotateY(45deg);
+  opacity: 1; z-index: 25; animation: moving-grass--2 2.2s linear infinite reverse;
+}
+.flower__grass--7 {
+  left: 20vmin; bottom: 0vmin; transform: scale(0.4) rotate(80deg) rotateY(-220deg) rotateX(10deg);
+  opacity: 0.5; z-index: 1; animation: moving-grass 1.8s linear infinite;
+}
+.flower__grass--8 {
+  left: -5vmin; bottom: 15vmin; transform: scale(0.9) rotate(-35deg) rotateY(30deg);
+  opacity: 1; z-index: 30; animation: moving-grass--2 2.5s linear infinite;
+}
+
+.flower__grass--top {
+  width: 7vmin; height: 10vmin; border-top-right-radius: 100%;
+  border-right: var(--line-w) solid var(--c);
+  transform-origin: bottom center; transform: rotate(-2deg);
+}
+.flower__grass--bottom {
+  margin-top: -2px; width: var(--line-w); height: 25vmin;
+  background-image: linear-gradient(to top, transparent, var(--c));
+}
+.flower__grass__leaf {
+  --size: 10vmin; position: absolute; width: calc(var(--size) * 2.1); height: var(--size);
+  border-top-left-radius: var(--size); border-top-right-radius: var(--size);
+  background-image: linear-gradient(to top, transparent, transparent 30%, var(--c)); z-index: 100;
+}
+.flower__grass__leaf--1 { top: -6%; left: 30%; --size: 6vmin; transform: rotate(-20deg); animation: growing-grass-ans--1 2s 2.6s backwards; }
+@keyframes growing-grass-ans--1 { 0% { transform-origin: bottom left; transform: rotate(-20deg) scale(0); } }
+.flower__grass__leaf--2 { top: -5%; left: -110%; --size: 6vmin; transform: rotate(10deg); animation: growing-grass-ans--2 2s 2.4s linear backwards; }
+@keyframes growing-grass-ans--2 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+.flower__grass__leaf--3 { top: 5%; left: 60%; --size: 8vmin; transform: rotate(-18deg) rotateX(-20deg); animation: growing-grass-ans--3 2s 2.2s linear backwards; }
+@keyframes growing-grass-ans--3 { 0% { transform-origin: bottom left; transform: rotate(-18deg) rotateX(-20deg) scale(0); } }
+.flower__grass__leaf--4 { top: 6%; left: -135%; --size: 8vmin; transform: rotate(2deg); animation: growing-grass-ans--4 2s 2s linear backwards; }
+@keyframes growing-grass-ans--4 { 0% { transform-origin: bottom right; transform: rotate(2deg) scale(0); } }
+.flower__grass__leaf--5 { top: 20%; left: 60%; --size: 10vmin; transform: rotate(-24deg) rotateX(-20deg); animation: growing-grass-ans--5 2s 1.8s linear backwards; }
+@keyframes growing-grass-ans--5 { 0% { transform-origin: bottom left; transform: rotate(-24deg) rotateX(-20deg) scale(0); } }
+.flower__grass__leaf--6 { top: 22%; left: -180%; --size: 10vmin; transform: rotate(10deg); animation: growing-grass-ans--6 2s 1.6s linear backwards; }
+@keyframes growing-grass-ans--6 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+.flower__grass__leaf--7 { top: 39%; left: 70%; --size: 10vmin; transform: rotate(-10deg); animation: growing-grass-ans--7 2s 1.4s linear backwards; }
+@keyframes growing-grass-ans--7 { 0% { transform-origin: bottom left; transform: rotate(-10deg) scale(0); } }
+.flower__grass__leaf--8 { top: 40%; left: -215%; --size: 11vmin; transform: rotate(10deg); animation: growing-grass-ans--8 2s 1.2s linear backwards; }
+@keyframes growing-grass-ans--8 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+.flower__grass__overlay {
+  position: absolute; top: -10%; right: 0%; width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.6); filter: blur(1.5vmin); z-index: 100;
+}
+
+/* Cỏ Chiều Sâu */
+.flower__g-long {
+  --w: 2vmin; --h: 6vmin; --c: #159faa; position: absolute; bottom: 10vmin; left: -3vmin;
+  transform-origin: bottom center; transform: rotate(-30deg) rotateY(-20deg);
+  display: flex; flex-direction: column; align-items: flex-end; animation: flower-g-long-ans 3s linear infinite;
+}
+@keyframes flower-g-long-ans { 0%, 100% { transform: rotate(-30deg) rotateY(-20deg); } 50% { transform: rotate(-32deg) rotateY(-20deg); } }
+.flower__g-long__top {
+  top: calc(var(--h) * -1); width: calc(var(--w) + 1vmin); height: var(--h);
+  border-top-right-radius: 100%; border-right: 0.7vmin solid var(--c); transform: translate(-0.7vmin, 1vmin);
+}
+.flower__g-long__bottom {
+  width: var(--w); height: 50vmin; transform-origin: bottom center;
+  background-image: linear-gradient(to top, transparent 30%, var(--c));
+  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.5); clip-path: polygon(35% 0, 65% 1%, 100% 100%, 0% 100%);
+}
+.flower__g-right { position: absolute; bottom: 6vmin; left: -2vmin; transform-origin: bottom left; transform: rotate(20deg); }
+.flower__g-right .leaf {
+  width: 30vmin; height: 50vmin; border-top-left-radius: 100%; border-left: 2vmin solid #079097;
+  background-image: linear-gradient(to bottom, transparent, var(--dark-color) 60%);
+  -webkit-mask-image: linear-gradient(to top, transparent 30%, #079097 60%);
+}
+.flower__g-right--1 { animation: flower-g-right-ans 2.5s linear infinite; }
+.flower__g-right--2 { left: 5vmin; transform: rotateY(-180deg); animation: flower-g-right-ans--2 3s linear infinite; }
+.flower__g-right--2 .leaf { height: 75vmin; filter: blur(0.3vmin); opacity: 0.8; }
+@keyframes flower-g-right-ans { 0%, 100% { transform: rotate(20deg); } 50% { transform: rotate(24deg) rotateX(-20deg); } }
+@keyframes flower-g-right-ans--2 { 0%, 100% { transform: rotateY(-180deg) rotate(0deg) rotateX(-20deg); } 50% { transform: rotateY(-180deg) rotate(6deg) rotateX(-20deg); } }
+.flower__g-front {
+  position: absolute; bottom: 6vmin; left: 2.5vmin; z-index: 100; transform-origin: bottom center;
+  transform: rotate(-28deg) rotateY(30deg) scale(1.04); animation: flower__g-front-ans 2s linear infinite;
+}
+@keyframes flower__g-front-ans { 0%, 100% { transform: rotate(-28deg) rotateY(30deg) scale(1.04); } 50% { transform: rotate(-35deg) rotateY(40deg) scale(1.04); } }
+.flower__g-front__line { width: 0.3vmin; height: 20vmin; background-image: linear-gradient(to top, transparent, #079097, transparent 100%); position: relative; }
+.flower__g-front__leaf-wrapper { position: absolute; top: 0; left: 0; transform-origin: bottom left; transform: rotate(10deg); }
+.flower__g-front__leaf-wrapper:nth-child(even) { left: 0vmin; transform: rotateY(-180deg) rotate(5deg); animation: flower__g-front__leaf-left-ans 1s ease-in backwards; }
+.flower__g-front__leaf-wrapper:nth-child(odd) { animation: flower__g-front__leaf-ans 1s ease-in backwards; }
+.flower__g-front__leaf-wrapper--1 { top: -8vmin; transform: scale(0.7); animation: flower__g-front__leaf-ans 1s 5.5s ease-in backwards !important; }
+.flower__g-front__leaf-wrapper--2 { top: -8vmin; transform: rotateY(-180deg) scale(0.7) !important; animation: flower__g-front__leaf-left-ans-2 1s 4.6s ease-in backwards !important; }
+.flower__g-front__leaf-wrapper--3 { top: -3vmin; animation: flower__g-front__leaf-ans 1s 4.6s ease-in backwards; }
+.flower__g-front__leaf-wrapper--4 { top: -3vmin; transform: rotateY(-180deg) scale(0.9) !important; animation: flower__g-front__leaf-left-ans-2 1s 4.6s ease-in backwards !important; }
+@keyframes flower__g-front__leaf-left-ans-2 { 0% { transform: rotateY(-180deg) scale(0); } }
+.flower__g-front__leaf-wrapper--5, .flower__g-front__leaf-wrapper--6 { top: 2vmin; }
+.flower__g-front__leaf-wrapper--7, .flower__g-front__leaf-wrapper--8 { top: 6.5vmin; }
+.flower__g-front__leaf-wrapper--2 { animation-delay: 5.2s !important; }
+.flower__g-front__leaf-wrapper--3 { animation-delay: 4.9s !important; }
+.flower__g-front__leaf-wrapper--5 { animation-delay: 4.3s !important; }
+.flower__g-front__leaf-wrapper--6 { animation-delay: 4.1s !important; }
+.flower__g-front__leaf-wrapper--7 { animation-delay: 3.8s !important; }
+.flower__g-front__leaf-wrapper--8 { animation-delay: 3.5s !important; }
+@keyframes flower__g-front__leaf-ans { 0% { transform: rotate(10deg) scale(0); } }
+@keyframes flower__g-front__leaf-left-ans { 0% { transform: rotateY(-180deg) rotate(5deg) scale(0); } }
+.flower__g-front__leaf {
+  width: 10vmin; height: 10vmin; border-radius: 100% 0% 0% 100%/100% 100% 0% 0%;
+  box-shadow: inset 0 2px 1vmin rgba(44, 238, 252, 0.2);
+  background-image: linear-gradient(to bottom left, transparent, var(--dark-color)), linear-gradient(to bottom right, #159faa 50%, transparent 50%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom right, #159faa 50%, transparent 50%, transparent); mask-image: linear-gradient(to bottom right, #159faa 50%, transparent 50%, transparent);
+}
+.flower__g-fr {
+  position: absolute; bottom: -4vmin; left: vmin; transform-origin: bottom left; z-index: 10; animation: flower__g-fr-ans 2s linear infinite;
+}
+@keyframes flower__g-fr-ans { 0%, 100% { transform: rotate(2deg); } 50% { transform: rotate(4deg); } }
+.flower__g-fr .leaf {
+  width: 30vmin; height: 50vmin; border-top-left-radius: 100%; border-left: 2vmin solid #079097;
+  -webkit-mask-image: linear-gradient(to top, transparent 25%, #079097 50%); position: relative; z-index: 1;
+}
+.flower__g-fr__leaf {
+  position: absolute; top: 0; left: 0; width: 10vmin; height: 10vmin;
+  border-radius: 100% 0% 0% 100%/100% 100% 0% 0%; box-shadow: inset 0 2px 1vmin rgba(44, 238, 252, 0.2);
+  background-image: linear-gradient(to bottom left, transparent, var(--dark-color) 98%), linear-gradient(to bottom right, #23f0ff 45%, transparent 50%, transparent);
+  -webkit-mask-image: linear-gradient(135deg, #159faa 40%, transparent 50%, transparent);
+}
+.flower__g-fr__leaf--1 { left: 20vmin; transform: rotate(45deg); animation: flower__g-fr-leaft-ans-1 0.5s 5.2s linear backwards; }
+@keyframes flower__g-fr-leaft-ans-1 { 0% { transform-origin: left; transform: rotate(45deg) scale(0); } }
+.flower__g-fr__leaf--2 { left: 12vmin; top: -7vmin; transform: rotate(25deg) rotateY(-180deg); animation: flower__g-fr-leaft-ans-6 0.5s 5s linear backwards; }
+.flower__g-fr__leaf--3 { left: 15vmin; top: 6vmin; transform: rotate(55deg); animation: flower__g-fr-leaft-ans-5 0.5s 4.8s linear backwards; }
+.flower__g-fr__leaf--4 { left: 6vmin; top: -2vmin; transform: rotate(25deg) rotateY(-180deg); animation: flower__g-fr-leaft-ans-6 0.5s 4.6s linear backwards; }
+.flower__g-fr__leaf--5 { left: 10vmin; top: 14vmin; transform: rotate(55deg); animation: flower__g-fr-leaft-ans-5 0.5s 4.4s linear backwards; }
+@keyframes flower__g-fr-leaft-ans-5 { 0% { transform-origin: left; transform: rotate(55deg) scale(0); } }
+.flower__g-fr__leaf--6 { left: 0vmin; top: 6vmin; transform: rotate(25deg) rotateY(-180deg); animation: flower__g-fr-leaft-ans-6 0.5s 4.2s linear backwards; }
+@keyframes flower__g-fr-leaft-ans-6 { 0% { transform-origin: right; transform: rotate(25deg) rotateY(-180deg) scale(0); } }
+.flower__g-fr__leaf--7 { left: 5vmin; top: 22vmin; transform: rotate(45deg); animation: flower__g-fr-leaft-ans-7 0.5s 4s linear backwards; }
+@keyframes flower__g-fr-leaft-ans-7 { 0% { transform-origin: left; transform: rotate(45deg) scale(0); } }
+.flower__g-fr__leaf--8 { left: -4vmin; top: 15vmin; transform: rotate(15deg) rotateY(-180deg); animation: flower__g-fr-leaft-ans-8 0.5s 3.8s linear backwards; }
+@keyframes flower__g-fr-leaft-ans-8 { 0% { transform-origin: right; transform: rotate(15deg) rotateY(-180deg) scale(0); } }
+
+/* Cỏ Dài */
+.long-g { position: absolute; bottom: 25vmin; left: -42vmin; transform-origin: bottom left; }
+.long-g--1 { bottom: 0vmin; transform: scale(0.8) rotate(-5deg); }
+.long-g--1 .leaf { -webkit-mask-image: linear-gradient(to top, transparent 40%, #079097 80%) !important; }
+.long-g--1 .leaf--1 { --w: 5vmin; --h: 60vmin; left: -2vmin; transform: rotate(3deg) rotateY(-180deg); }
+.long-g--2, .long-g--3 { bottom: -3vmin; left: -35vmin; transform-origin: center; transform: scale(0.6) rotateX(60deg); }
+.long-g--2 .leaf, .long-g--3 .leaf { -webkit-mask-image: linear-gradient(to top, transparent 50%, #079097 80%) !important; }
+.long-g--2 .leaf--1, .long-g--3 .leaf--1 { left: -1vmin; transform: rotateY(-180deg); }
+.long-g--3 { left: -17vmin; bottom: 0vmin; }
+.long-g--3 .leaf { -webkit-mask-image: linear-gradient(to top, transparent 40%, #079097 80%) !important; }
+.long-g--4 { left: 25vmin; bottom: -3vmin; transform-origin: center; transform: scale(0.6) rotateX(60deg); }
+.long-g--4 .leaf { -webkit-mask-image: linear-gradient(to top, transparent 50%, #079097 80%) !important; }
+.long-g--5 { left: 42vmin; bottom: 0vmin; transform: scale(0.8) rotate(2deg); }
+.long-g--6 { left: 0vmin; bottom: -20vmin; z-index: 100; filter: blur(0.3vmin); transform: scale(0.8) rotate(2deg); }
+.long-g--7 { left: 35vmin; bottom: 20vmin; z-index: -1; filter: blur(0.3vmin); transform: scale(0.6) rotate(2deg); opacity: 0.7; }
+.long-g--8 { left: -50vmin; bottom: 5vmin; transform-origin: bottom left; transform: scale(0.5) rotate(-15deg); opacity: 0.6; }
+.long-g--9 { left: 5vmin; bottom: 5vmin; transform-origin: bottom center; transform: scale(0.4) rotateX(65deg); opacity: 0.5; }
+.long-g--10 { left: 55vmin; bottom: -5vmin; transform-origin: bottom right; transform: scale(0.7) rotate(10deg); opacity: 0.8; }
+.long-g--11 { left: -60vmin; bottom: 0vmin; transform: scale(0.4) rotate(-20deg) rotateY(10deg); opacity: 0.5; z-index: -2;}
+.long-g--12 { left: -30vmin; bottom: 10vmin; transform: scale(0.3) rotate(5deg) rotateY(5deg); opacity: 0.4; z-index: -3;}
+.long-g--13 { left: 40vmin; bottom: 15vmin; transform: scale(0.45) rotate(10deg) rotateY(-10deg); opacity: 0.6; z-index: -2;}
+.long-g--14 { left: 65vmin; bottom: 5vmin; transform: scale(0.55) rotate(15deg) rotateY(-20deg); opacity: 0.7; z-index: -1;}
+.long-g--15 { left: -10vmin; bottom: -5vmin; transform: scale(0.9) rotate(-8deg); opacity: 0.9; z-index: 10;}
+.long-g--16 { left: -55vmin; bottom: 10vmin; transform: scale(0.6) rotate(-25deg); opacity: 0.8; z-index: 5;}
+.long-g--17 { left: -25vmin; bottom: 15vmin; transform: scale(0.7) rotate(-10deg); opacity: 1; z-index: 15;}
+.long-g--18 { left: -40vmin; bottom: -10vmin; transform: scale(0.9) rotate(-5deg); opacity: 1; z-index: 50;}
+.long-g--19 { left: 50vmin; bottom: 10vmin; transform: scale(0.65) rotate(20deg); opacity: 0.9; z-index: 8;}
+.long-g--20 { left: 20vmin; bottom: 25vmin; transform: scale(0.8) rotate(5deg); opacity: 1; z-index: 20;}
+.long-g--21 { left: 60vmin; bottom: -15vmin; transform: scale(0.95) rotate(12deg); opacity: 1; z-index: 40;}
+.long-g--22 { left: 10vmin; bottom: -10vmin; transform: scale(1.1) rotate(0deg); opacity: 1; z-index: 110; filter: blur(0.2vmin);}
+.long-g--23 { left: -5vmin; bottom: 30vmin; transform: scale(0.4) rotate(-35deg) rotateX(15deg); opacity: 0.7; z-index: 5;}
+.long-g--24 { left: 30vmin; bottom: 35vmin; transform: scale(0.5) rotate(25deg) rotateX(-10deg); opacity: 0.8; z-index: 5;}
+.long-g--25 { left: -70vmin; bottom: -15vmin; transform: scale(1.2) rotate(-10deg); opacity: 1; z-index: 120; filter: blur(0.4vmin);}
+
+.long-g .leaf {
+  --w: 15vmin; --h: 40vmin; --c: #1aaa15; position: absolute; bottom: 0; width: var(--w); height: var(--h);
+  border-top-left-radius: 100%; border-left: 2vmin solid var(--c);
+  -webkit-mask-image: linear-gradient(to top, transparent 20%, var(--dark-color)); transform-origin: bottom center;
+}
+.long-g .leaf--0 { left: 2vmin; animation: leaf-ans-1 4s linear infinite; }
+.long-g .leaf--1 { --w: 5vmin; --h: 60vmin; animation: leaf-ans-1 4s linear infinite; }
+.long-g .leaf--2 { --w: 10vmin; left: -0.5vmin; bottom: 5vmin; transform-origin: bottom left; transform: rotateY(-180deg); animation: leaf-ans-2 3s linear infinite; }
+.long-g .leaf--3 { --w: 5vmin; --h: 30vmin; left: -1vmin; bottom: 3.2vmin; transform-origin: bottom left; transform: rotate(-10deg) rotateY(-180deg); animation: leaf-ans-3 3s linear infinite; }
+
+.grow-ans { animation: grow-ans 2s var(--d) backwards; }
+@keyframes grow-ans { 0% { transform: scale(0); opacity: 0; } }
+@keyframes leaf-ans-1 { 0%, 100% { transform: rotate(-5deg) scale(1); } 50% { transform: rotate(5deg) scale(1.1); } }
+@keyframes leaf-ans-2 { 0%, 100% { transform: rotateY(-180deg) rotate(5deg); } 50% { transform: rotateY(-180deg) rotate(0deg) scale(1.1); } }
+@keyframes leaf-ans-3 { 0%, 100% { transform: rotate(-10deg) rotateY(-180deg); } 50% { transform: rotate(-20deg) rotateY(-180deg); } }
+@keyframes moving-grass { 0%, 100% { transform: rotate(-48deg) rotateY(40deg); } 50% { transform: rotate(-50deg) rotateY(40deg); } }
+@keyframes moving-grass--2 { 0%, 100% { transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg); } 50% { transform: scale(0.5) rotate(79deg) rotateX(10deg) rotateY(-200deg); } }
+.growing-grass { animation: growing-grass-ans 1s 2s backwards; }
+@keyframes growing-grass-ans { 0% { transform: scale(0); } }
+
+</style>
+<body class="not-loaded">
+  <div class="night"></div>
+  <div class="flowers">
+    <div class="growing-grass"><div class="flower__grass flower__grass--1"><div class="flower__grass--top"><div class="flower__grass__leaf flower__grass__leaf--1"></div><div class="flower__grass__leaf flower__grass__leaf--2"></div><div class="flower__grass__leaf flower__grass__leaf--3"></div><div class="flower__grass__leaf flower__grass__leaf--4"></div><div class="flower__grass__leaf flower__grass__leaf--5"></div><div class="flower__grass__leaf flower__grass__leaf--6"></div><div class="flower__grass__leaf flower__grass__leaf--7"></div><div class="flower__grass__leaf flower__grass__leaf--8"></div><div class="flower__grass__overlay"></div></div><div class="flower__grass--bottom"></div></div></div>
+    <div class="growing-grass"><div class="flower__grass flower__grass--2"><div class="flower__grass--top"><div class="flower__grass__leaf flower__grass__leaf--1"></div><div class="flower__grass__leaf flower__grass__leaf--2"></div><div class="flower__grass__leaf flower__grass__leaf--3"></div><div class="flower__grass__leaf flower__grass__leaf--4"></div><div class="flower__grass__leaf flower__grass__leaf--5"></div><div class="flower__grass__leaf flower__grass__leaf--6"></div><div class="flower__grass__leaf flower__grass__leaf--7"></div><div class="flower__grass__leaf flower__grass__leaf--8"></div><div class="flower__grass__overlay"></div></div><div class="flower__grass--bottom"></div></div></div>
+    <div class="growing-grass"><div class="flower__grass flower__grass--3"><div class="flower__grass--top"><div class="flower__grass__leaf flower__grass__leaf--1"></div><div class="flower__grass__leaf flower__grass__leaf--2"></div><div class="flower__grass__leaf flower__grass__leaf--3"></div><div class="flower__grass__leaf flower__grass__leaf--4"></div><div class="flower__grass__leaf flower__grass__leaf--5"></div><div class="flower__grass__leaf flower__grass__leaf--6"></div><div class="flower__grass__leaf flower__grass__leaf--7"></div><div class="flower__grass__leaf flower__grass__leaf--8"></div><div class="flower__grass__overlay"></div></div><div class="flower__grass--bottom"></div></div></div>
+    <div class="growing-grass"><div class="flower__grass flower__grass--4"><div class="flower__grass--top"><div class="flower__grass__leaf flower__grass__leaf--1"></div><div class="flower__grass__leaf flower__grass__leaf--2"></div><div class="flower__grass__leaf flower__grass__leaf--3"></div><div class="flower__grass__leaf flower__grass__leaf--4"></div><div class="flower__grass__leaf flower__grass__leaf--5"></div><div class="flower__grass__leaf flower__grass__leaf--6"></div><div class="flower__grass__leaf flower__grass__leaf--7"></div><div class="flower__grass__leaf flower__grass__leaf--8"></div><div class="flower__grass__overlay"></div></div><div class="flower__grass--bottom"></div></div></div>
+    <div class="growing-grass"><div class="flower__grass flower__grass--5"><div class="flower__grass--top"><div class="flower__grass__leaf flower__grass__leaf--1"></div><div class="flower__grass__leaf flower__grass__leaf--2"></div><div class="flower__grass__leaf flower__grass__leaf--3"></div><div class="flower__grass__leaf flower__grass__leaf--4"></div><div class="flower__grass__leaf flower__grass__leaf--5"></div><div class="flower__grass__leaf flower__grass__leaf--6"></div><div class="flower__grass__leaf flower__grass__leaf--7"></div><div class="flower__grass__leaf flower__grass__leaf--8"></div><div class="flower__grass__overlay"></div></div><div class="flower__grass--bottom"></div></div></div>
+    <div class="growing-grass"><div class="flower__grass flower__grass--6"><div class="flower__grass--top"><div class="flower__grass__leaf flower__grass__leaf--1"></div><div class="flower__grass__leaf flower__grass__leaf--2"></div><div class="flower__grass__leaf flower__grass__leaf--3"></div><div class="flower__grass__leaf flower__grass__leaf--4"></div><div class="flower__grass__leaf flower__grass__leaf--5"></div><div class="flower__grass__leaf flower__grass__leaf--6"></div><div class="flower__grass__leaf flower__grass__leaf--7"></div><div class="flower__grass__leaf flower__grass__leaf--8"></div><div class="flower__grass__overlay"></div></div><div class="flower__grass--bottom"></div></div></div>
+    <div class="growing-grass"><div class="flower__grass flower__grass--7"><div class="flower__grass--top"><div class="flower__grass__leaf flower__grass__leaf--1"></div><div class="flower__grass__leaf flower__grass__leaf--2"></div><div class="flower__grass__leaf flower__grass__leaf--3"></div><div class="flower__grass__leaf flower__grass__leaf--4"></div><div class="flower__grass__leaf flower__grass__leaf--5"></div><div class="flower__grass__leaf flower__grass__leaf--6"></div><div class="flower__grass__leaf flower__grass__leaf--7"></div><div class="flower__grass__leaf flower__grass__leaf--8"></div><div class="flower__grass__overlay"></div></div><div class="flower__grass--bottom"></div></div></div>
+    <div class="growing-grass"><div class="flower__grass flower__grass--8"><div class="flower__grass--top"><div class="flower__grass__leaf flower__grass__leaf--1"></div><div class="flower__grass__leaf flower__grass__leaf--2"></div><div class="flower__grass__leaf flower__grass__leaf--3"></div><div class="flower__grass__leaf flower__grass__leaf--4"></div><div class="flower__grass__leaf flower__grass__leaf--5"></div><div class="flower__grass__leaf flower__grass__leaf--6"></div><div class="flower__grass__leaf flower__grass__leaf--7"></div><div class="flower__grass__leaf flower__grass__leaf--8"></div><div class="flower__grass__overlay"></div></div><div class="flower__grass--bottom"></div></div></div>
+
+    <div class="grow-ans" style="--d:1.2s"><div class="flower__g-long"><div class="flower__g-long__top"></div><div class="flower__g-long__bottom"></div></div></div>
+    <div class="grow-ans" style="--d:2.4s"><div class="flower__g-right flower__g-right--1"><div class="leaf"></div></div></div>
+    <div class="grow-ans" style="--d:2.8s"><div class="flower__g-right flower__g-right--2"><div class="leaf"></div></div></div>
+    <div class="grow-ans" style="--d:2.8s"><div class="flower__g-front"><div class="flower__g-front__line"><div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--1"><div class="flower__g-front__leaf"></div></div><div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--2"><div class="flower__g-front__leaf"></div></div><div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--3"><div class="flower__g-front__leaf"></div></div><div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--4"><div class="flower__g-front__leaf"></div></div><div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--5"><div class="flower__g-front__leaf"></div></div><div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--6"><div class="flower__g-front__leaf"></div></div><div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--7"><div class="flower__g-front__leaf"></div></div><div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--8"><div class="flower__g-front__leaf"></div></div></div></div></div>
+    <div class="grow-ans" style="--d:3.2s"><div class="flower__g-fr"><div class="leaf"><div class="flower__g-fr__leaf flower__g-fr__leaf--1"></div><div class="flower__g-fr__leaf flower__g-fr__leaf--2"></div><div class="flower__g-fr__leaf flower__g-fr__leaf--3"></div><div class="flower__g-fr__leaf flower__g-fr__leaf--4"></div><div class="flower__g-fr__leaf flower__g-fr__leaf--5"></div><div class="flower__g-fr__leaf flower__g-fr__leaf--6"></div><div class="flower__g-fr__leaf flower__g-fr__leaf--7"></div><div class="flower__g-fr__leaf flower__g-fr__leaf--8"></div></div></div></div>
+    
+    <div class="long-g long-g--11"><div class="grow-ans" style="--d:3s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:3.2s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:3.5s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div></div>
+    <div class="long-g long-g--12"><div class="grow-ans" style="--d:2.5s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:2.7s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:2.9s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:3.1s"><div class="leaf leaf--3"></div></div></div>
+    <div class="long-g long-g--13"><div class="grow-ans" style="--d:3.3s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:3.5s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:3.7s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:3.9s"><div class="leaf leaf--3"></div></div></div>
+    <div class="long-g long-g--14"><div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:4.4s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:4.6s"><div class="leaf leaf--3"></div></div></div>
+
+    <div class="long-g long-g--0"><div class="grow-ans" style="--d:3s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:2.2s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:3.4s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div></div>
+    <div class="long-g long-g--1"><div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:3.8s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:4s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--3"></div></div></div>
+    <div class="long-g long-g--2"><div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:4.4s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:4.6s"><div class="leaf leaf--3"></div></div></div>
+    <div class="long-g long-g--3"><div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:3s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div></div>
+    <div class="long-g long-g--4"><div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:3s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div></div>
+    <div class="long-g long-g--5"><div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:3s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div></div>
+    <div class="long-g long-g--6"><div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:4.4s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:4.6s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:4.8s"><div class="leaf leaf--3"></div></div></div>
+    <div class="long-g long-g--7"><div class="grow-ans" style="--d:3s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:3.2s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:3.5s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div></div>
+    <div class="long-g long-g--8"><div class="grow-ans" style="--d:3s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:3.2s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:3.5s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div></div>
+    <div class="long-g long-g--9"><div class="grow-ans" style="--d:2s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:2.2s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:2.4s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:2.6s"><div class="leaf leaf--3"></div></div></div>
+    <div class="long-g long-g--10"><div class="grow-ans" style="--d:4.5s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:4.7s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:4.9s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:5.1s"><div class="leaf leaf--3"></div></div></div>
+    <div class="long-g long-g--15"><div class="grow-ans" style="--d:3s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:3.2s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:3.5s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div></div>
+    <div class="long-g long-g--16"><div class="grow-ans" style="--d:2.8s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:3s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:3.2s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:3.4s"><div class="leaf leaf--3"></div></div></div>
+    <div class="long-g long-g--17"><div class="grow-ans" style="--d:3.1s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:3.3s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:3.5s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:3.7s"><div class="leaf leaf--3"></div></div></div>
+    <div class="long-g long-g--18"><div class="grow-ans" style="--d:4.1s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:4.3s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:4.5s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:4.7s"><div class="leaf leaf--3"></div></div></div>
+    <div class="long-g long-g--19"><div class="grow-ans" style="--d:3.5s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:3.7s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:3.9s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:4.1s"><div class="leaf leaf--3"></div></div></div>
+    <div class="long-g long-g--20"><div class="grow-ans" style="--d:2.9s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:3.1s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:3.3s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:3.5s"><div class="leaf leaf--3"></div></div></div>
+    <div class="long-g long-g--21"><div class="grow-ans" style="--d:4.6s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:4.8s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:5s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:5.2s"><div class="leaf leaf--3"></div></div></div>
+
+    <div class="long-g long-g--22"><div class="grow-ans" style="--d:2s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:2.2s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:2.4s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:2.6s"><div class="leaf leaf--3"></div></div></div>
+    <div class="long-g long-g--23"><div class="grow-ans" style="--d:3s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:3.2s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:3.5s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div></div>
+    <div class="long-g long-g--24"><div class="grow-ans" style="--d:3s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:3.2s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:3.5s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div></div>
+    <div class="long-g long-g--25"><div class="grow-ans" style="--d:4.8s"><div class="leaf leaf--0"></div></div><div class="grow-ans" style="--d:5s"><div class="leaf leaf--1"></div></div><div class="grow-ans" style="--d:5.2s"><div class="leaf leaf--2"></div></div><div class="grow-ans" style="--d:5.4s"><div class="leaf leaf--3"></div></div></div>
+  </div>
+
+  <div class="wrapper">
+    <h1 id="animatedText">
+      <span>C</span><span>h</span><span>à</span><span>o</span><span> </span>
+      <span>m</span><span>ừ</span><span>n</span><span>g</span><span> </span>
+      <span>c</span><span>ô</span><span> </span>
+      <span>g</span><span>i</span><span>á</span><span>o</span><span> </span>
+      <span>v</span><span>à</span><span> </span>
+      <span>c</span><span>á</span><span>c</span><span> </span>
+      <span>b</span><span>ạ</span><span>n</span>
+      
+      <div class="line-break"></div>
+
+      <span>đ</span><span>ế</span><span>n</span><span> </span>
+      <span>v</span><span>ớ</span><span>i</span><span> </span>
+      <span>b</span><span>à</span><span>i</span><span> </span>
+      <span>t</span><span>h</span><span>u</span><span>y</span><span>ế</span><span>t</span><span> </span>
+      <span>t</span><span>r</span><span>ì</span><span>n</span><span>h</span><span> </span>
+      <span>c</span><span>ủ</span><span>a</span><span> </span>
+      <span>n</span><span>h</span><span>ó</span><span>m</span><span> </span>
+      <span>4</span><span>.</span>
+    </h1>
+  </div>
+
+  <a href="https://vuhoanghai208.github.io/thuyet_trinh_van_ban_muoi_cua_rung_by_vhh/" class="btn-next" target="_blank">
+    Bắt đầu &#10140;
+  </a>
+
+</body>
+<script>
+onload = () => {
+  const c = setTimeout(() => {
+    document.body.classList.remove("not-loaded");
+    clearTimeout(c);
+  }, 1000);
+};
+    const spans = document.querySelectorAll("#animatedText span");
+    spans.forEach((span, index) => {
+      span.style.animationDelay = `${index * 0.05}s`;
+    });
+</script>
+</html>
